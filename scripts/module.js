@@ -59,6 +59,7 @@ async function getResultsFromTable(table, depth = 0, seen = {}) {
     return [];
   }
   seen[table.id] = true;
+
   const formula = table.formula ?? table.data.formula;
   const pRoll = new Roll(formula);
   const die = game.release.isNewer("12")
@@ -71,11 +72,29 @@ async function getResultsFromTable(table, depth = 0, seen = {}) {
       create: true,
     },
   );
-  const results = table.getResultsForRoll(die.total);
+
   console.log(`[RTR] Rolled a ${die.total} on ${table.name} (depth ${depth})`);
-  if (!results) {
+  const draw = await table.draw({
+    displayChat: false,
+    recursive: false,
+    roll: pRoll,
+  });
+  const results = draw?.results ?? [];
+
+  console.log("[RTR] native draw result", {
+    table: table?.name,
+    drawWithReplacement: table.drawWithReplacement ?? table.data?.drawWithReplacement,
+    resultIds: results.map((r) => r?.id ?? r?._id),
+    drawnStates: results.map((r) => ({
+      id: r?.id ?? r?._id,
+      drawn: r?.drawn ?? r?.data?.drawn,
+    })),
+  });
+
+  if (!results.length) {
     return [];
   }
+
   return (
     await Promise.all(
       results.map(async (result) => {
@@ -126,8 +145,10 @@ async function rolltableRequesterMakeRoll(table) {
     : await renderTemplate(cardTemplate, cardData);
   const drawChatData = {
     content: myHtml,
+    speaker: ChatMessage.getSpeaker({ actor: game.user.character }),
+    user: game.user.id,
   };
-  await socket.executeAsGM(WHISPER_FN, drawChatData);
+  await ChatMessage.create(drawChatData, {});
 }
 
 async function makeRollById(tid) {

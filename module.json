@@ -3,14 +3,14 @@
   "name": "rolltable-requester",
   "title": "Rolltable Requester",
   "description": "Allows players to roll (with dice) on a rolltable upon request.",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "library": "false",
-  "manifestPlusVersion": "1.6.1",
+  "manifestPlusVersion": "1.6.2",
   "minimumCoreVersion": "9",
   "compatibleCoreVersion": "9",
   "compatibility": {
     "minimum": "9",
-    "verified": "13.345"
+    "verified": "14.366"
   },
   "authors": [
     {
