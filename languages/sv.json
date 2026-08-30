@@ -6,6 +6,7 @@
   "RolltableRequester.MenuRequestRoll": "Be om tärningsslag - med rubrik",
   "RolltableRequester.MenuRequestBlindRoll": "Be om tärningsslag - blint",
   "RolltableRequester.MenuRequestDescRoll": "Be om tärningsslag - detaljerat",
+  "RolltableRequester.TableOutOfOptions": "Den här tabellen har inga resultat kvar.",
   "RolltableRequester.CircularReferenceWarning": "Du har en cirkulär referens av tabeller som refererar till sig själva.",
   "RolltableRequester.NestedTableDepthWarning": "För många nästlade slumptabeller. Det är nog dags att sluta nu..."
 }
