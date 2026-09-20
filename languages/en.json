@@ -6,6 +6,7 @@
   "RolltableRequester.MenuRequestRoll": "Request Named Roll",
   "RolltableRequester.MenuRequestBlindRoll": "Request Blinded Roll",
   "RolltableRequester.MenuRequestDescRoll": "Request Descriptive Roll",
+  "RolltableRequester.TableOutOfOptions": "This table is out of options.",
   "RolltableRequester.CircularReferenceWarning": "You have a circular reference of tables referencing themselves.",
   "RolltableRequester.NestedTableDepthWarning": "Too many nested roll tables. I think it is time to stop..."
 }

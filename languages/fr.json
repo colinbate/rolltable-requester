@@ -6,6 +6,7 @@
   "RolltableRequester.MenuRequestRoll": "Demander un jet sur la table",
   "RolltableRequester.MenuRequestBlindRoll": "Demander un jet à l'aveugle",
   "RolltableRequester.MenuRequestDescRoll": "Demander un jet avec la description",
+  "RolltableRequester.TableOutOfOptions": "Cette table n'a plus de résultats disponibles.",
   "RolltableRequester.CircularReferenceWarning": "Une référence circulaire a été détectée dans la table",
   "RolltableRequester.NestedTableDepthWarning": "Trop de tables imbriquées. Je pense que c'est temps de s'arrêter..."
 }
