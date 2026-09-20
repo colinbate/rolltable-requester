@@ -2,6 +2,7 @@ const MODULE_NAME = "rolltable-requester";
 const TEMPLATE_PATH = `/modules/${MODULE_NAME}/templates`;
 const WHISPER_FN = "cheekyWhisper";
 const PUBLIC_FN = "publicChat";
+const MAKE_ROLL_FN = "makeRoll";
 
 const RT_CLASS = "RollTable";
 const MAX_DEPTH = 10;
@@ -125,7 +126,7 @@ async function getResultsFromTable(table, depth = 0, seen = {}) {
 }
 
 // Build the result card and send it privately to the GM through socketlib.
-async function rolltableRequesterMakeRoll(table) {
+async function rolltableRequesterMakeRoll(table, playerName = game.user.name) {
   if (warnIfTableIsExhausted(table)) {
     return;
   }
@@ -135,7 +136,7 @@ async function rolltableRequesterMakeRoll(table) {
     return;
   }
   const thanks = game.i18n.localize("RolltableRequester.PlayerThanks");
-  const user = thanks.replace(/\[PLAYER\]/g, game.user.name);
+  const user = thanks.replace(/\[PLAYER\]/g, playerName);
   const cardTemplate = `${TEMPLATE_PATH}/result-card.html`;
   const cardData = {
     name: table.name,
@@ -168,14 +169,23 @@ async function rolltableRequesterMakeRoll(table) {
 
 // Make a roll using a rollable-table ID.
 async function makeRollById(tid) {
+  if (!game.user.isGM) {
+    return socket.executeAsGM(MAKE_ROLL_FN, tid, game.user.name);
+  }
   const table = game.tables.get(tid);
-  rolltableRequesterMakeRoll(table);
+  return rolltableRequesterMakeRoll(table);
 }
 
 // Make a roll using the rollable-table's name.
 async function makeRollByName(tableName) {
   const table = game.tables.getName(tableName);
-  rolltableRequesterMakeRoll(table);
+  return makeRollById(table.id);
+}
+
+// Run player-requested rolls on the GM client so drawn results can be updated.
+async function makeRollAsGM(tid, playerName) {
+  const table = game.tables.get(tid);
+  return rolltableRequesterMakeRoll(table, playerName);
 }
 
 // Post a request card that lets a player make a roll by rollable-table ID.
@@ -265,6 +275,7 @@ Hooks.once("socketlib.ready", () => {
   socket = socketlib.registerModule(MODULE_NAME);
   socket.register(WHISPER_FN, cheekyWhisper);
   socket.register(PUBLIC_FN, publicChat);
+  socket.register(MAKE_ROLL_FN, makeRollAsGM);
 });
 
 // Handle clicks on request-card buttons after the application is ready.
